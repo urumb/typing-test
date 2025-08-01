@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypingTest - Improve Your Typing Speed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header__title">TypingTest</h1>
+            <div class="header__controls">
+                <div class="duration-selector">
+                    <button class="duration-btn active" data-duration="15">15s</button>
+                    <button class="duration-btn" data-duration="30">30s</button>
+                    <button class="duration-btn" data-duration="60">60s</button>
+                    <button class="duration-btn" data-duration="120">120s</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat__label">WPM</span>
+                <span class="stat__value" id="wpm">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat__label">Accuracy</span>
+                <span class="stat__value" id="accuracy">100%</span>
+            </div>
+            <div class="stat">
+                <span class="stat__label">CPM</span>
+                <span class="stat__value" id="cpm">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat__label">Time</span>
+                <span class="stat__value" id="timer">15</span>
+            </div>
+            <div class="stat">
+                <span class="stat__label">Errors</span>
+                <span class="stat__value" id="errors">0</span>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Main Typing Area -->
+        <main class="typing-area">
+            <div class="text-display" id="textDisplay">
+                <span class="instruction-text">Click here or start typing to begin the test</span>
+            </div>
+            <div class="input-container">
+                <textarea 
+                    id="typingInput" 
+                    class="typing-input" 
+                    placeholder="Start typing here..."
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                ></textarea>
+            </div>
+        </main>
+
+        <!-- Control Buttons -->
+        <div class="controls">
+            <button class="btn btn--secondary" id="restartBtn">
+                <span>↻ Restart</span>
+            </button>
+            <button class="btn btn--outline" id="newTextBtn">
+                <span>New Text</span>
+            </button>
+        </div>
+
+        <!-- Results Modal -->
+        <div class="modal hidden" id="resultsModal">
+            <div class="modal__overlay"></div>
+            <div class="modal__content">
+                <div class="modal__header">
+                    <h2>Test Complete!</h2>
+                </div>
+                <div class="modal__body">
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="result__label">Words Per Minute</span>
+                            <span class="result__value" id="finalWpm">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result__label">Characters Per Minute</span>
+                            <span class="result__value" id="finalCpm">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result__label">Accuracy</span>
+                            <span class="result__value" id="finalAccuracy">100%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result__label">Total Errors</span>
+                            <span class="result__value" id="finalErrors">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result__label">Correct Characters</span>
+                            <span class="result__value" id="finalCorrect">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result__label">Total Characters</span>
+                            <span class="result__value" id="finalTotal">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal__footer">
+                    <button class="btn btn--primary" id="tryAgainBtn">Try Again</button>
+                    <button class="btn btn--secondary" id="newTestBtn">New Text</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <p><strong>Instructions:</strong> Press <kbd>Tab</kbd> to restart • <kbd>Esc</kbd> to reset • Timer starts on first keystroke</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
